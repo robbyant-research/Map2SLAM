@@ -1,4 +1,4 @@
-<h1 align="center">Map2SLAM: <small>From Streaming Map Prediction to Real-Time SLAM</small></h1>
+<h2 align="center">Map2SLAM: From Streaming Map Prediction to Real-Time SLAM</h2>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2611.11169"><img src="https://img.shields.io/badge/Paper-arXiv-red" alt="Paper"></a>
