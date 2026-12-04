@@ -1,0 +1,47 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.env
+/build/
+/dist/
+
+# Local editors and development configuration
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.codex-remote
+.claude-remote
+AGENTS.md
+ROADMAP.md
+plans/
+discuss/
+
+# Local internal dataset support
+/internal/
+
+# Data, runtime artifacts and temporary experiments
+/data/
+outputs/
+output/
+logs/
+checkpoints/
+tmp/
+experiments/
+
+# Private paper submission numerical result backups
+/outputs/paper_submission_backup/
+
+# Model weights, except the bundled retrieval head
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+weights/*
+!/weights/retrieval_head.pt

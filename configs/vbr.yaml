@@ -1,0 +1,18 @@
+# VBR processed aligned sequences.
+#
+# Usage:
+#   map2slam run --config configs/vbr.yaml --output outputs/vbr-run \
+#       --set dataset.sequence=campus_train0
+#
+# The loader appends ``_processed_aligned`` when omitted. It consumes every
+# RGB frame with no stride. ``camera_pose.txt`` is an aligned reference
+# trajectory, not verified sensor-grade ground truth. Its first column is
+# either the RGB source identity (Campus) or the zero-based processed row
+# index (the other VBR sequences); both layouts remain one-to-one.
+
+_base: default.yaml
+
+dataset:
+  kind: vbr
+  root: data/vbr
+  # sequence: campus_train0   # pass via --set

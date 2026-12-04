@@ -1,0 +1,19 @@
+# Linux/CUDA runtime bootstrap for Map2SLAM (env name: map2slam).
+# Project dependencies are declared in pyproject.toml; install with pip install -e .
+# This is not a full environment export or a qualification of a fresh conda solve.
+# Patched SageAttention and unified GTSAM bindings require builds; see README.md#installation.
+# Triton and typing_extensions are supplied by the declared torch dependency.
+name: map2slam
+channels:
+  - defaults
+dependencies:
+  - python=3.11.15
+  - pip=26.0.1
+  - setuptools=82.0.1
+  - wheel=0.46.3
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1+cu121
+      - torchvision==0.20.1+cu121
+      # Build-only prerequisite for the official GTSAM binding generator.
+      - pyparsing==3.3.2

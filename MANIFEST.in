@@ -1,0 +1,29 @@
+include LICENSE
+include README.md
+include THIRD_PARTY_NOTICES.md
+include environment.yml
+include pyproject.toml
+include requirements.txt
+include scripts/benchmark.py
+include weights/retrieval_head.pt
+
+recursive-include configs *.yaml
+recursive-include assets *.png
+recursive-include libs *.py
+recursive-include licenses *.txt
+recursive-include scripts/data *.py
+recursive-include scripts/data/points_visibility *.cpp *.cu
+recursive-include scripts/install *.patch *.sh
+recursive-include src *.cpp *.h *.py *.txt *.ttf CMakeLists.txt
+
+prune discuss
+prune internal
+prune output
+prune outputs
+prune plans
+prune tests
+prune tmp
+
+global-exclude .DS_Store
+global-exclude *.py[cod]
+global-exclude __pycache__

@@ -1,0 +1,86 @@
+# Default asynchronous trajectory runtime. Dataset fields live in child configs.
+# Tracking uses a fixed 8-frame initialization, 127 committed frames and 128 cache slots.
+
+model:
+  checkpoint_path: robbyant/lingbot-map
+  image_size: 518
+  camera_iterations: 2
+
+tracking:
+  # Mean sqrt((du/W)^2 + (dv/H)^2) from Map reprojection; dimensionless.
+  motion_threshold: 0.075
+  motion_sample_stride_px: 8
+  # Recent keyframes; the eight initialization frames stay fully visible.
+  attention_window_keyframes: 64
+  acceleration:
+    # Replay captured single-frame encoder/tracking work.
+    cuda_graph: true
+    # Opt-in compilation can change trajectory accuracy; validate before enabling.
+    # Compile post-encoder Frame Blocks, including eight-frame initialization.
+    compile_frame_blocks: false
+    # Compile tensor operations around Global attention; cache state stays eager.
+    compile_global_blocks: false
+    # Quantized patch attention after cache warmup; requires the cache kernel below.
+    sage_attention: true
+    # Fuse patch/special-token attention normalization and output merging.
+    fused_attention_merge: true
+    # Fuse Q/K normalization, RoPE and streaming KV-cache updates.
+    fused_qkv_cache_update: true
+    # Direct H/W K/V sampling, chosen once when the cache is created.
+    # auto: <=512 patch tokens uses [1, 1], otherwise [2, 2].
+    # Explicit [1, 1] disables sampling; [2, 2] always samples.
+    # All queries, initialization frames and LC/Dense remain full.
+    kv_spatial_stride: [1, 1]
+
+online_correction:
+  enabled: true
+  retrieval:
+    checkpoint_path: weights/retrieval_head.pt
+    top_k: 5
+    min_keyframe_gap: 64
+    query_interval_keyframes: 5
+    similarity_threshold: 0.4
+    suppression_radius_keyframes: 5
+  pairwise_geometry:
+    enabled: true
+    relative_depth_error_threshold: 0.1
+    min_consistency_ratio: 0.4
+  ipgo:
+    gnc_tls: true
+    factor_sigma: 0.001
+    # Raw residual norm; converted internally using the factor noise scale.
+    tls_residual_norm_threshold: 0.1
+    huber_delta: 1.5
+
+dense_refinement:
+  enabled: true
+  segments:
+    alignment: fixed
+    length_keyframes: 24
+    overlap_keyframes: 6
+    # Stride is length minus overlap (18); each loop half has length / 2 (12).
+  optimization:
+    relative_range_sigma: 0.1
+    huber_delta: 1.5
+    min_confidence: 1.0
+    lm_max_attempts: 20
+    max_log_depth_step: 2.0
+    anchor_batch_size: 4
+
+runtime:
+  tracking_device: cuda:0
+  backend_device: auto
+  max_frames: null
+  input_prefetch_frames: 1  # Prepared-frame buffer size; 0 disables prefetch.
+  input_workers: 4  # Parallel image readers; 1 for serial reads. Video uses one reader.
+  # memory (default): keep historical arrays in RAM.
+  # file: use temporary files to reduce RAM, with extra disk space and I/O.
+  storage_mode: memory
+  cache_dir: null  # File mode: SSD directory; null uses the output parent.
+  log_level: INFO
+
+# Offline recording and rendering defaults (enabled via --record).
+visualization:
+  preview_max_side: 640
+  raw_conf_threshold: 2.0
+  points_per_anchor: 12000

@@ -1,0 +1,10 @@
+# Oxford Spires rectified cam0 inputs prepared by scripts/data/prepare_oxford.py.
+# Use --set dataset.sequence=keble-college-02 (the prepared short sequence name).
+# Capture reads images and real acquisition timestamps. Reference
+# poses are evaluated after capture; unmatched frames retain complete NaN poses.
+
+_base: default.yaml
+
+dataset:
+  kind: oxford
+  root: data/oxford

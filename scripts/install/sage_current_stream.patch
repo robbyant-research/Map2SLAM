@@ -1,0 +1,35 @@
+# SageAttention2 sm89 current-stream fix
+#
+# The upstream sm89 CUDA extension launches its attention kernels on the
+# legacy default stream (no stream argument). Under torch.cuda.graph
+# capture — which runs on a dedicated side stream — the launch escapes
+# the capture (empty graph, kernel executes immediately). Two-line fix:
+# launch on at::cuda::getCurrentCUDAStream().
+#
+# Apply to thu-ml/SageAttention @ d1a57a5, then rebuild:
+#   CUDA_HOME=/usr/local/cuda-12.8 PATH=/usr/local/cuda-12.8/bin:$PATH \
+#     TORCH_CUDA_ARCH_LIST=8.9 pip install --no-build-isolation -e .
+#
+# Only the headline kernel (fp32+fp32 PV accum) is patched; the other
+# sm89 variants have the same bug and need the same treatment if used.
+
+diff --git a/csrc/qattn/sm89_qk_int8_sv_f8_accum_f32_fuse_v_scale_attn_inst_buf.cu b/csrc/qattn/sm89_qk_int8_sv_f8_accum_f32_fuse_v_scale_attn_inst_buf.cu
+index cc1a85c..78992ac 100644
+--- a/csrc/qattn/sm89_qk_int8_sv_f8_accum_f32_fuse_v_scale_attn_inst_buf.cu
++++ b/csrc/qattn/sm89_qk_int8_sv_f8_accum_f32_fuse_v_scale_attn_inst_buf.cu
+@@ -1,5 +1,6 @@
+ #include "attn_cuda_sm89.h"
+ #include "qk_int_sv_f8_cuda_sm89.cuh"
++#include <ATen/cuda/CUDAContext.h>
+ torch::Tensor qk_int8_sv_f8_accum_f32_fuse_v_scale_attn_inst_buf(torch::Tensor query,
+                     torch::Tensor key,
+                     torch::Tensor value,
+@@ -159,7 +160,7 @@ torch::Tensor qk_int8_sv_f8_accum_f32_fuse_v_scale_attn_inst_buf(torch::Tensor q
+             dim3 grid(div_ceil(qo_len, CTA_Q), num_qo_heads, batch_size);
+             dim3 block(32, (CTA_Q / WARP_Q) * (CTA_K / WARP_K));
+
+-            kernel_func<<<grid, block, smem_max>>>(
++            kernel_func<<<grid, block, smem_max, at::cuda::getCurrentCUDAStream()>>>(
+               query.data_ptr<int8_t>(),
+               key.data_ptr<int8_t>(),
+               reinterpret_cast<int8_t*>(value.data_ptr()),

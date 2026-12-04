@@ -1,0 +1,18 @@
+# Generic input config for image folders and video files.
+# Use `--config configs/generic.yaml` with `--input <path>` on run/record/profile.
+# Alternatively, set dataset.input_path here or through --set.
+# Auto selection uses the final path after YAML inheritance and CLI overrides.
+#
+# Generic inputs do not provide ground truth. Add a canonical reference.csv
+# to the result directory before running `map2slam eval <result-directory>`.
+# Ordinary `map2slam run` does not record visualization events.
+
+_base: default.yaml
+
+dataset:
+  # Automatically select the folder or video loader from input_path.
+  kind: auto
+  # A real input path must be supplied before configuration validation.
+  input_path: null
+  # Video only; null uses the default 10 Hz.
+  target_fps: null

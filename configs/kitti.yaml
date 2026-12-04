@@ -1,0 +1,17 @@
+# KITTI odometry config. Inherits everything from default.yaml; only
+# overrides dataset-specific fields.
+#
+# Usage:
+#   map2slam run --config configs/kitti.yaml --output outputs/kitti-run \
+#       --set dataset.sequence=00
+#
+# `dataset.sequence` is deliberately not set here — the user must specify
+# which sequence to run. Missing sequence → pydantic ValidationError at
+# startup (fail-fast).
+
+_base: default.yaml
+
+dataset:
+  kind: kitti
+  root: data/kitti/dataset
+  # sequence: intentionally omitted — pass via --set dataset.sequence=XX
