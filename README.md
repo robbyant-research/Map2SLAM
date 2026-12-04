@@ -1,8 +1,10 @@
-# Map2SLAM: From Streaming Map Prediction to Real-Time SLAM
+<h1 align="center">Map2SLAM: <small>From Streaming Map Prediction to Real-Time SLAM</small></h1>
 
-[![Paper](https://img.shields.io/badge/Paper-arXiv-red)](https://arxiv.org/abs/2611.11169)
-[![Project Page](https://img.shields.io/badge/Project-Website-blue)](https://robbyant-research.github.io/Map2SLAM/)
-[![LingBot-Map](https://img.shields.io/badge/LingBot--Map-GitHub-black)](https://github.com/Robbyant/lingbot-map)
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.11169"><img src="https://img.shields.io/badge/Paper-arXiv-red" alt="Paper"></a>
+  <a href="https://robbyant-research.github.io/Map2SLAM/"><img src="https://img.shields.io/badge/Project-Website-blue" alt="Project Page"></a>
+  <a href="https://github.com/Robbyant/lingbot-map"><img src="https://img.shields.io/badge/LingBot--Map-GitHub-black" alt="LingBot-Map"></a>
+</p>
 
 > **Streaming 3DFMs need a harness.**
 > *A strong model matters. So does how we use it.*
