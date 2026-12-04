@@ -1,22 +1,19 @@
-<h1 align="center">Map2SLAM</h1>
-<h3 align="center">From Streaming Map Prediction to Real-Time SLAM</h3>
+# Map2SLAM: From Streaming Map Prediction to Real-Time SLAM
 
-<p align="center">
-  <a href="https://arxiv.org/abs/2611.11169"><img src="https://img.shields.io/badge/Paper-arXiv-red" alt="Paper"></a>
-  <a href="https://robbyant-research.github.io/Map2SLAM/"><img src="https://img.shields.io/badge/Project-Website-blue" alt="Project Page"></a>
-</p>
+[![Paper](https://img.shields.io/badge/Paper-arXiv-red)](https://arxiv.org/abs/2611.11169)
+[![Project Page](https://img.shields.io/badge/Project-Website-blue)](https://robbyant-research.github.io/Map2SLAM/)
+[![LingBot-Map](https://img.shields.io/badge/LingBot--Map-GitHub-black)](https://github.com/Robbyant/lingbot-map)
 
-<p align="center"><strong>A strong model matters. So does how we use it.</strong></p>
+> **Streaming 3DFMs need a harness.**
+> *A strong model matters. So does how we use it.*
 
 ![From streaming predictions to persistent, revisable SLAM state](assets/teaser.png)
 
-Map2SLAM schedules a frozen streaming 3D foundation model to track the present
+Map2SLAM schedules a frozen streaming 3D foundation model ([LingBot-Map](https://github.com/Robbyant/lingbot-map)) to track the present
 and re-observe the past, enabling real-time SLAM with revisable state while
 encoding each image only once.
 
 https://github.com/user-attachments/assets/54102c39-7cb2-44eb-9d58-d3d606f15054
-
-*Map2SLAM on KITTI sequence 05.*
 
 ## Installation
 
@@ -55,7 +52,7 @@ This checks the environment, bundled retrieval head, and native extensions.
 
 ## Quick Start
 
-The default LingBot-Map checkpoint (`robbyant/lingbot-map`) is downloaded automatically from Hugging Face Hub on the first run and cached locally.
+The default [LingBot-Map](https://huggingface.co/robbyant/lingbot-map) checkpoint (`robbyant/lingbot-map`) is downloaded automatically from Hugging Face Hub on the first run and cached locally.
 
 **Run on your own video or image folder** (no camera calibration required):
 
@@ -318,6 +315,7 @@ If you find Map2SLAM useful in your research, please cite:
 ```
 
 We thank the authors of
+[LingBot-Map](https://github.com/Robbyant/lingbot-map),
 [SALAD](https://github.com/serizba/salad),
 [SageAttention](https://github.com/thu-ml/SageAttention),
 [GTSAM](https://github.com/borglab/gtsam), and
